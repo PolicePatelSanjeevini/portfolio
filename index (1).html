@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Police Patel Sanjeevini – Java Full Stack Developer</title>
+<meta name="claude:search" content="Dark-first bento-style personal portfolio of Police Patel Sanjeevini, a Java full stack developer and computer science student. Single page with typewriter hero, skills tiles, experience timeline, project cards, education and contact. Light and dark toggle. Based on the dev-portfolio React template look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--text:#f4f4f5;--muted:#a1a1aa;--surface:#141417;--surface2:#1b1b1f;--border:rgba(255,255,255,.08);--accent:#818cf8;--accent2:#c084fc;--soft:rgba(129,140,248,.14);--glow1:rgba(99,102,241,.18);--glow2:rgba(168,85,247,.12);--nav:rgba(9,9,11,.62);--line:#27272a;--sh:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.4);--shm:0 8px 24px rgba(0,0,0,.55),0 16px 48px rgba(0,0,0,.6);--grad:linear-gradient(135deg,#6366f1,#a855f7);
+--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Fraunces,Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f4f4f6;--text:#18181b;--muted:#52525b;--surface:#fff;--surface2:#fafafa;--border:rgba(0,0,0,.08);--accent:#4f46e5;--accent2:#7c3aed;--soft:rgba(79,70,229,.12);--glow1:rgba(79,70,229,.1);--glow2:rgba(124,58,237,.08);--nav:rgba(244,244,246,.72);--line:#e4e4e7;--sh:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.06);--shm:0 8px 24px rgba(0,0,0,.1),0 16px 48px rgba(0,0,0,.12);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;
+background-image:radial-gradient(40rem 30rem at 85% -5%,var(--glow1),transparent),radial-gradient(34rem 26rem at -5% 40%,var(--glow2),transparent);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+nav{max-width:1080px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:10px}
+.brand{font:600 1.2rem var(--serif);color:var(--text);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#fff;font:600 .85rem var(--sans);font-style:normal}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--text);background:var(--soft)}
+#theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:1.05rem}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:88px 0 0}
+.hero{padding-top:108px;min-height:92vh}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bento>*{min-width:0}
+.tile{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--sh);padding:28px}
+.tile.hv{transition:transform .3s,box-shadow .3s,border-color .3s}
+.tile.hv:hover{transform:translateY(-4px);box-shadow:var(--shm);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}.r2{grid-row:span 2}
+.label{font:400 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.intro{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:340px}
+.intro::after{content:"";position:absolute;width:22rem;height:22rem;right:-8rem;top:-8rem;background:radial-gradient(closest-side,var(--soft),transparent);pointer-events:none}
+.eyebrow{font:400 .78rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.intro h1{font-size:clamp(2.4rem,6.5vw,4.2rem)}
+.roles{font:500 1.3rem var(--sans);min-height:1.9em}
+.roles b{font-weight:600;color:var(--accent)}
+.roles .c{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:2px;vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tag{margin:0;color:var(--muted);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.pill{display:inline-block;border-radius:999px;padding:.7em 1.5em;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pill.a{background:var(--grad);color:#fff;box-shadow:var(--sh)}
+.pill.g{border:1px solid var(--border);color:var(--text)}
+.pill:hover{transform:translateY(-2px)}.pill.g:hover{border-color:var(--accent)}
+.mono{background:var(--grad);border-color:transparent;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:160px}
+.mono .m{font:600 clamp(3.4rem,9vw,5rem) var(--serif);line-height:1}
+.mono span:last-child{font-weight:500;opacity:.9}
+.find{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc a{padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--text);text-decoration:none;font-size:.88rem;font-weight:500;transition:background .2s}
+.soc a:hover{background:var(--accent);color:var(--bg)}
+h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin-bottom:24px}
+.about p{margin:0 0 14px;max-width:46em}.about p:last-child{margin:0}
+.facts{display:flex;flex-direction:column;gap:14px}
+.facts div b{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.facts div span{color:var(--muted);font-size:.9rem}
+.tile h3{font-size:1.2rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:6px 14px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:.88rem;font-weight:500}
+.tl{position:relative;max-width:720px}
+.tl::before{content:"";position:absolute;left:19px;top:12px;bottom:12px;width:2px;background:var(--line);border-radius:2px}
+.ti{position:relative;padding-left:64px}
+.dot{position:absolute;left:12px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--soft)}
+.when{font:400 .8rem var(--mono);color:var(--accent);letter-spacing:.04em}
+.sub{color:var(--muted);margin:4px 0 0}.sub b{color:var(--accent);font-weight:500}
+.tile ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}.tile ul li{margin-bottom:5px}
+.pj .chips{margin-top:18px}.pj .chips li{font-size:.78rem;padding:3px 11px}
+.pl{display:inline-block;margin-top:16px;font-weight:600;text-decoration:none}
+.ph{color:#e0a43a;font-weight:500}
+.feat h3{font-size:1.7rem}
+.ct a{display:block;text-decoration:none;color:var(--text);font-weight:600;word-break:break-word}
+.ct small{display:block;font:400 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.certs{margin:0}
+footer{margin-top:90px;padding:26px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;text-align:center}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3,.s4,.s6{grid-column:span 2}.r2{grid-row:auto}.links{display:none}.intro{min-height:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#top"><i>PS</i>Sanjeevini</a>
+<div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+<button id="theme" aria-label="Toggle light and dark mode">☀️</button>
+</nav></header>
+
+<main class="w" id="top">
+<section class="hero"><div class="bento">
+<div class="tile intro s4 r2 rv">
+<span class="eyebrow">Hyderabad, Telangana</span>
+<h1>Police Patel Sanjeevini</h1>
+<div class="roles">I’m&nbsp;<b id="tw"></b><span class="c"></span></div>
+<p class="tag">Computer science student building full-stack apps with Java, Spring Boot, React and MySQL, plus computer vision projects in Python.</p>
+<div class="cta"><a class="pill a" href="#projects">View my work</a><a class="pill g" href="#about">About me</a></div>
+</div>
+<div class="tile find s2 r2 rv"><span class="label">Find me</span><div class="soc"><a href="https://github.com/PolicePatelSanjeevini" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/sanjeevinipolicepatel-a1j564177" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:sanjeevinipolicepatel969@gmail.com">Email</a></div></div>
+</div></section>
+
+<section id="about"><h2>About me</h2><div class="bento">
+<div class="tile about s4 rv"><p>I’m a Computer Science and Engineering student at Siddhartha Institute of Technology and Sciences, graduating in 2027. I build full-stack web applications with Java, Spring Boot, React and MySQL.</p><p>My projects include real-time features such as WebSocket price updates, role-based access and scheduled jobs, alongside computer vision work with OpenCV, MediaPipe and YOLOv8.</p></div>
+<div class="tile facts s2 rv"><div><b>B.Tech CSE</b><span>Class of 2027</span></div><div><b>3 projects</b><span>Full-stack and computer vision</span></div></div>
+</div></section>
+
+<section id="skills"><h2>Skills</h2><div class="bento">
+<div class="tile hv s2 rv"><h3>Languages</h3><ul class="chips"><li>Java</li><li>Python</li><li>JavaScript</li><li>SQL</li></ul></div>
+<div class="tile hv s2 rv"><h3>Web</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>React</li></ul></div>
+<div class="tile hv s2 rv"><h3>Core CS</h3><ul class="chips"><li>OOP</li><li>DBMS</li><li>Data Structures &amp; Algorithms</li></ul></div>
+<div class="tile hv s3 rv"><h3>AI / ML</h3><ul class="chips"><li>Machine Learning</li><li>Deep Learning</li><li>Computer Vision</li></ul></div>
+<div class="tile hv s3 rv"><h3>Tools</h3><ul class="chips"><li>Git</li><li>VS Code</li></ul></div>
+</div></section>
+
+<section id="experience"><h2>Experience</h2>
+<div class="tl"><div class="ti rv"><span class="dot"></span>
+<div class="tile"><span class="when">Sep 2024 – Oct 2024</span><h3 style="margin:6px 0 0">Python Developer Intern</h3><p class="sub"><b>MotionCut</b> · AICTE internship</p>
+<ul><li>Developed Python scripts for backend automation, reducing manual effort and improving execution efficiency.</li><li>Built modular Python applications using data structures and functions to improve code reusability.</li></ul></div></div></div></section>
+
+<section id="projects"><h2>Projects</h2><div class="bento">
+<article class="tile hv pj feat s6 rv"><span class="when">Nov 2026</span><h3 style="margin-top:6px">LASTDROP – Hyperlocal Surplus Food Marketplace</h3>
+<ul><li>Connects sellers, buyers and NGOs to reduce food waste.</li><li>Dutch auction-based dynamic pricing automatically lowers prices of surplus food.</li><li>Spring Scheduler and WebSockets (STOMP) for real-time price and inventory updates.</li><li>Reservation functionality and role-based access for sellers, buyers and NGOs.</li></ul>
+<ul class="chips"><li>React</li><li>Java</li><li>Spring Boot</li><li>MySQL</li></ul>
+<a class="pl" href="https://last-drop-eight.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a></article>
+<article class="tile hv pj s3 rv"><span class="when">Mar 2026</span><h3 style="margin-top:6px">Driver Drowsiness Detection System</h3>
+<ul><li>Real-time monitoring with MediaPipe Face Mesh facial landmarks.</li><li>90% accuracy detecting drowsiness using EAR-based facial analysis.</li><li>Alert system to notify drivers and reduce accident risks.</li><li>Optimized video processing for real-time performance.</li></ul>
+<ul class="chips"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul></article>
+<article class="tile hv pj s3 rv"><span class="when">Mar 2026</span><h3 style="margin-top:6px">YOLOv8 Edge Mapping &amp; Multi-Metric Analysis</h3>
+<ul><li>Computer vision system combining YOLOv8 with edge mapping for improved detection.</li><li>Evaluated with precision, recall and F1-score.</li><li>Improved visualization of detection outputs and object edges.</li><li>About 94% detection accuracy using Dice Loss, Precision and Recall metrics.</li></ul>
+<ul class="chips"><li>Python</li><li>YOLOv8</li></ul></article>
+</div></section>
+
+<section id="education"><h2>Education</h2><div class="bento">
+<div class="tile s3 rv"><span class="when">Sep 2023 – Jun 2027</span><h3 style="margin:6px 0 0">B.Tech, Computer Science (CSE)</h3><p class="sub">Siddhartha Institute of Technology and Sciences, Narapally, Ghatkesar</p></div>
+<div class="tile s3 rv"><span class="when">Jun 2021 – Mar 2023</span><h3 style="margin:6px 0 0">MPC</h3><p class="sub">Kasturba College for Women, West Marredpally, Secunderabad</p></div>
+<div class="tile s6 rv"><h3>Certifications</h3><ul class="certs"><li>NSDC &amp; Reliance Foundation Skilling – AI &amp; Machine Learning Engineer Foundation Course</li><li>Anthropic – Claude 101: Introduction to Claude AI</li><li>IBM – Artificial Intelligence Fundamentals</li><li>Deloitte – Data Analytics Job Simulation (Forage)</li><li>Tata Group – GenAI Powered Data Analytics Job Simulation (Forage)</li></ul></div>
+</div></section>
+
+<section id="contact"><h2>Contact</h2><div class="bento ct">
+<div class="tile hv s2 rv"><small>Email</small><a href="mailto:sanjeevinipolicepatel969@gmail.com">sanjeevinipolicepatel969@gmail.com</a></div>
+<div class="tile hv s2 rv"><small>LinkedIn</small><a href="https://www.linkedin.com/in/sanjeevinipolicepatel-a1j564177" target="_blank" rel="noopener">sanjeevinipolicepatel</a></div>
+<div class="tile hv s2 rv"><small>GitHub</small><a href="https://github.com/PolicePatelSanjeevini" target="_blank" rel="noopener">PolicePatelSanjeevini</a></div>
+</div></section>
+</main>
+<footer>© 2026 Police Patel Sanjeevini · Hyderabad, Telangana</footer>
+
+<script>
+(function(){
+var r=document.documentElement,b=document.getElementById('theme');
+function paint(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️':'🌙'}
+b.addEventListener('click',function(){r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint();
+var roles=['a Java Full Stack Developer','a Computer Science Student','an AI/ML Enthusiast'],tw=document.getElementById('tw'),i=0,j=0,del=false;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){tw.textContent=roles[0]}else{
+(function tick(){var t=roles[i];j+=del?-1:1;tw.textContent=t.slice(0,j);var d=del?35:75;
+if(!del&&j===t.length){del=true;d=1600}else if(del&&j===0){del=false;i=(i+1)%roles.length;d=300}setTimeout(tick,d)})()}
+var els=document.querySelectorAll('.rv'),links=document.querySelectorAll('.links a');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+els.forEach(function(e){io.observe(e)});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
+}else{els.forEach(function(e){e.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
